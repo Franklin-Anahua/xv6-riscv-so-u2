@@ -50,4 +50,6 @@ void *malloc(uint);
 void free(void *);
 
 struct meminfo;
+struct procinfo;
 int meminfo(struct meminfo *, int);
+int psinfo(struct procinfo *, int);
