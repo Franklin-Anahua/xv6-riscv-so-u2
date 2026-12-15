@@ -1,4 +1,3 @@
-cat << 'EOF' > README.md
 # Proyecto XV6 RISC-V - Evaluación de Producto Unidad 02
 **Asignatura:** Sistemas Operativos  
 **Universidad:** Universidad Nacional Jorge Basadre Grohmann  
