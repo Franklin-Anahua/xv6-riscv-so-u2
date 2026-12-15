@@ -139,6 +139,8 @@ UPROGS=\
 	$U/_kill\
 	$U/_ln\
 	$U/_ls\
+	$U/_meminfo\
+	$U/_memtest\
 	$U/_mkdir\
 	$U/_rm\
 	$U/_sh\
