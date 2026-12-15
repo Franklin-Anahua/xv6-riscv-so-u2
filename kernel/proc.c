@@ -1,4 +1,5 @@
 #include "types.h"
+#include "info.h"
 #include "param.h"
 #include "memlayout.h"
 #include "riscv.h"
@@ -123,6 +124,7 @@ allocproc(void)
 
 found:
   p->pid = allocpid();
+  p->dispatches = 0;
   p->state = USED;
 
   // Allocate a trapframe page.
@@ -449,6 +451,7 @@ scheduler(void)
         // to release its lock and then reacquire it
         // before jumping back to us.
         p->state = RUNNING;
+        p->dispatches++;
         c->proc = p;
         swtch(&c->context, &p->context);
 
@@ -700,4 +703,30 @@ procdump(void)
     printk("%d %s %s", p->pid, state, p->name);
     printk("\n");
   }
+}
+
+// toma una muestra de cada proceso bajo su bloqueo
+int
+getprocinfo(uint64 addr, int capacity)
+{
+  struct proc *current = myproc();
+  int n = 0;
+  for(struct proc *p = proc; p < &proc[NPROC] && n < capacity; p++){
+    struct procinfo info;
+    acquire(&p->lock);
+    if(p->state == UNUSED){
+      release(&p->lock);
+      continue;
+    }
+    memset(&info, 0, sizeof(info));
+    info.pid = p->pid;
+    info.state = p->state;
+    info.dispatches = p->dispatches;
+    safestrcpy(info.name, p->name, sizeof(info.name));
+    release(&p->lock);
+    if(copyout(current->pagetable, current->sz, addr + n * sizeof(info), (char *)&info, sizeof(info)) < 0)
+      return -1;
+    n++;
+  }
+  return n;
 }
