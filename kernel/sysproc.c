@@ -1,4 +1,5 @@
 #include "types.h"
+#include "info.h"
 #include "riscv.h"
 #include "defs.h"
 #include "param.h"
@@ -109,4 +110,22 @@ sys_uptime(void)
   xticks = ticks;
   release(&tickslock);
   return xticks;
+}
+
+uint64
+sys_meminfo(void)
+{
+  uint64 addr;
+  int size;
+  struct meminfo info;
+  struct proc *p = myproc();
+  argaddr(0, &addr);
+  argint(1, &size);
+  if(!addr || size < (int)sizeof(info) || addr >= p->sz || sizeof(info) > p->sz - addr)
+    return -1;
+  info.page_size = PGSIZE;
+  info.free_pages = countfreepages();
+  info.free_bytes = info.free_pages * PGSIZE;
+  info.process_size = p->sz;
+  return copyout(p->pagetable, p->sz, addr, (char *)&info, sizeof(info));
 }
