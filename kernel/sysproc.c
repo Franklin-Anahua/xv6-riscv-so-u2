@@ -129,3 +129,19 @@ sys_meminfo(void)
   info.process_size = p->sz;
   return copyout(p->pagetable, p->sz, addr, (char *)&info, sizeof(info));
 }
+
+uint64
+sys_psinfo(void)
+{
+  uint64 addr, bytes;
+  int capacity;
+  struct proc *p = myproc();
+  argaddr(0, &addr);
+  argint(1, &capacity);
+  if(!addr || capacity <= 0 || capacity > NPROC)
+    return -1;
+  bytes = (uint64)capacity * sizeof(struct procinfo);
+  if(addr >= p->sz || bytes > p->sz - addr)
+    return -1;
+  return getprocinfo(addr, capacity);
+}
