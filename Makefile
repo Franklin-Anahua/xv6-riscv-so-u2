@@ -143,6 +143,9 @@ UPROGS=\
 	$U/_memtest\
 	$U/_psinfo\
 	$U/_cpuwork\
+	$U/_fileinfo\
+	$U/_iotest\
+	$U/_securitytest\
 	$U/_mkdir\
 	$U/_rm\
 	$U/_sh\
