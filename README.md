@@ -1,50 +1,94 @@
-Proyecto XV6 RISC-V - Evaluación de Producto Unidad 02
+# XV6 RISC-V | Evaluación de Producto - Unidad 02
 
-Asignatura: Sistemas Operativos
-Universidad: Universidad Nacional Jorge Basadre Grohmann
-Ciclo: Sexto | Semestre: 2026-II
+<p align="center">
+  <strong>Sistemas Operativos</strong><br>
+  Universidad Nacional Jorge Basadre Grohmann<br>
+  Sexto Ciclo | Semestre 2026-II
+</p>
 
-Integrantes del Equipo
+---
 
-Ronald Alexander Huaman Huanca (Integrante 1) - Gestión de Memoria (meminfo, memtest)
+## Descripción del Proyecto
 
-Franklin Cristofier Anahua Cahuachia (Integrante 2) - Planificación de Procesos (psinfo, cpuwork)
+Este proyecto consiste en la modificación e implementación de nuevas funcionalidades en el núcleo (*kernel*) y el espacio de usuario del sistema operativo **xv6 para la arquitectura RISC-V**.
 
-Jhon Williams Anahua Layme (Integrante 3) - Gestión de Archivos, E/S (fileinfo, iotest) y Sistemas Distribuidos
+El objetivo es analizar y ampliar diferentes componentes fundamentales de un sistema operativo mediante la implementación de comandos, pruebas de funcionamiento y evaluación de rendimiento.
 
-Descripción del Proyecto
+### Funcionalidades implementadas
 
-Modificación e implementación de funcionalidades en el núcleo y espacio de usuario del sistema operativo xv6 (arquitectura RISC-V):
+| N.º | Módulo | Funcionalidades |
+|:---:|---|---|
+| 01 | **Inspección de Memoria** | Comando `meminfo` y pruebas de memoria `memtest`. |
+| 02 | **Planificación de Procesos** | Contador de despachos en el PCB, comando `psinfo` y pruebas `cpuwork`. |
+| 03 | **Gestión de Archivos y E/S** | Comando `fileinfo` y pruebas de rendimiento `iotest`. |
+| 04 | **Seguridad y Sistemas Distribuidos** | Validación de parámetros, exclusión mutua y análisis comparativo xv6 vs. Linux. |
 
-Inspección de Memoria: Comando meminfo (tamaño de página, marcos libres, memoria física y virtual) y pruebas en memtest.
+---
 
-Planificación de Procesos: Contador de despachos en el PCB, comando psinfo y pruebas multiprocesador en cpuwork (CPUS=1 y CPUS=3).
+## Integrantes del Equipo
 
-Gestión de Archivos y E/S: Comando fileinfo (inodos, enlaces y bloques) y pruebas de rendimiento de búferes en iotest.
+| Integrante | Responsabilidad | Funcionalidades |
+|---|---|---|
+| **Ronald Alexander Huaman Huanca** | Integrante 1 - Gestión de Memoria | `meminfo`, `memtest` |
+| **Franklin Cristofier Anahua Cahuachia** | Integrante 2 - Planificación de Procesos | `psinfo`, `cpuwork` |
+| **Jhon Williams Anahua Layme** | Integrante 3 - Gestión de Archivos, E/S y Sistemas Distribuidos | `fileinfo`, `iotest` |
 
-Seguridad y Sistemas Distribuidos: Validación de parámetros kernel/usuario, exclusión mutua y análisis comparativo xv6 vs. Linux.
+---
 
-Commit Base de XV6
+## Tecnologías y Herramientas
 
-Repositorio Original: https://github.com/mit-pdos/xv6-riscv
+| Herramienta | Descripción |
+|---|---|
+| **Ubuntu 24.04 LTS** | Sistema operativo de desarrollo recomendado. |
+| **GCC RISC-V** | Compilador cruzado para la arquitectura RISC-V. |
+| **QEMU** | Emulador para ejecutar xv6. |
+| **Git** | Control de versiones. |
+| **GDB** | Depuración del sistema. |
 
-Commit Base Hash: fa2ddcb7ca87a77af579380a6eafd5aff163b44f
+### Requisitos del sistema
 
-Requisitos de Software
+- Ubuntu 24.04 LTS (instalación nativa, máquina virtual o WSL 2).
+- GCC para RISC-V.
+- QEMU.
+- Git.
+- GDB multiarch.
+- Herramientas de compilación de Linux.
 
-SO recomendado: Ubuntu 24.04 LTS (Nativo, Máquina Virtual o mediante WSL 2)
+---
 
-Herramientas: GCC para RISC-V (gcc-riscv64-linux-gnu), QEMU (qemu-system-misc), Git, GDB.
+##  Instalación de dependencias
 
-Instalación de dependencias en Ubuntu/Debian
+Para instalar las herramientas necesarias en Ubuntu o Debian, ejecutar los siguientes comandos en la terminal:
 
+**1. Actualizar los repositorios:**
+
+```bash
 sudo apt update
-sudo apt install git build-essential gdb-multiarch qemu-system-misc gcc-riscv64-linux-gnu binutils-riscv64-linux-gnu bc
+```
 
-Archivos y documentación
+**2. Instalar las dependencias:**
 
-Informe final del proyecto: https://docs.google.com/document/d/1bngWFMEvav4mcGHYuT_cjJFsFK2J1DY-J9qXM1JP6R0/edit?usp=sharing
+```bash
+sudo apt install -y git build-essential gdb-multiarch qemu-system-misc gcc-riscv64-linux-gnu binutils-riscv64-linux-gnu bc
+```
 
-Diapositivas de presentación: https://canva.link/5spw9r91a502769
+---
 
+##  Repositorio y versión base
 
+El proyecto utiliza como referencia el repositorio original de xv6 desarrollado por MIT.
+
+- **Repositorio original:** [mit-pdos/xv6-riscv](https://github.com/mit-pdos/xv6-riscv)
+- **Arquitectura:** RISC-V
+- **Commit base:** `fa2ddcb7ca87a77af579380a6eafd5aff163b44f`
+
+---
+
+## Archivos y documentación
+
+| Documento | Descripción | Enlace |
+|---|---|---|
+|  **Informe final** | Documento con el desarrollo, implementación y resultados del proyecto. | [Ver informe](https://docs.google.com/document/d/1bngWFMEvav4mcGHYuT_cjFsFK2J1DY-J9qXM1JP6R0/edit?usp=sharing) |
+| **Diapositivas** | Presentación utilizada para la exposición del proyecto. | [Ver presentación](https://canva.link/5spw9r91a502769) |
+
+---
