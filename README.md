@@ -1,16 +1,9 @@
 # XV6 RISC-V | Evaluación de Producto - Unidad 02
-
-<p align="center">
-  <strong>Sistemas Operativos</strong><br>
-  Universidad Nacional Jorge Basadre Grohmann<br>
-  Sexto Ciclo | Semestre 2026-II
-</p>
-
 ---
 
 ## Descripción del Proyecto
 
-Este proyecto consiste en la modificación e implementación de nuevas funcionalidades en el núcleo (*kernel*) y el espacio de usuario del sistema operativo **xv6 para la arquitectura RISC-V**.
+El proyecto consiste en la modificación e implementación de nuevas funcionalidades en el núcleo kernel y el espacio de usuario del sistema operativo xv6 para la arquitectura RISC-V.
 
 El objetivo es analizar y ampliar diferentes componentes fundamentales de un sistema operativo mediante la implementación de comandos, pruebas de funcionamiento y evaluación de rendimiento.
 
@@ -88,7 +81,7 @@ El proyecto utiliza como referencia el repositorio original de xv6 desarrollado 
 
 | Documento | Descripción | Enlace |
 |---|---|---|
-|  **Informe final** | Documento con el desarrollo, implementación y resultados del proyecto. | [Ver informe](https://docs.google.com/document/d/1bngWFMEvav4mcGHYuT_cjFsFK2J1DY-J9qXM1JP6R0/edit?usp=sharing) |
+|  **Informe final** | Documento con el desarrollo, implementación y resultados del proyecto. | [Ver informe](https://docs.google.com/document/d/1bngWFMEvav4mcGHYuT_cjJFsFK2J1DY-J9qXM1JP6R0/edit?usp=sharing) |
 | **Diapositivas** | Presentación utilizada para la exposición del proyecto. | [Ver presentación](https://canva.link/5spw9r91a502769) |
 
 ---
